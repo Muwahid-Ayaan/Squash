@@ -42,39 +42,78 @@ The project demonstrates:
 
 ---
 
-### UML (Class Relations)
+# UML Diagram – Qt Squash Game
 
 ```mermaid
 classDiagram
-    class QWidget
-
-    class Arena {
-      +void CreateArena(QPainter*)
+    class Squash {
+        - int Ticks
+        - Arena Playground
+        - Player PlayerOne
+        - Ball GameBall
+        + Squash()
+        + void paintEvent(QPaintEvent *event)
+        + void keyPressEvent(QKeyEvent *event)
+        + void keyReleaseEvent(QKeyEvent *event)
+        + void HandleInsertKey(int Key)
+        + void HandleRemoveKey(int Key)
+        + void HandleFoul(QPainter *painter)
     }
 
     class Player {
-      -int x, y
-      -int diameter
-      -float theta
-      +void DrawPlayer(QPainter*)
+        - float Theta
+        - int PlayerX
+        - int PlayerY
+        - int PlayerXSpeed
+        - int PlayerYSpeed
+        - void SetTheta(float Theta)
+        - void SetPlayerSpeed()
+        + double PlayerSpeedMeters
+        + double Diameter
+        + float ThetaRotation
+        + QSet<int> Keys
+        + void DrawPlayer(QPainter *painter)
+        + void SetDiameter(double Diameter)
+        + void HandleInsertKey(int Key)
+        + void HandleRemoveKey(int Key)
+        + std::pair<int,int> GetPlayerCords()
+        + float GetTheta()
+        + void SetPosition(std::pair<int,int> Pos)
     }
 
     class Ball {
-      -int BallX, BallY
-      -int BallXSpeed, BallYSpeed
-      -double Diameter
-      +void DrawBall(QPainter*)
-      +void BallHit()
-      +void BringBallToPlayer()
+        - bool LastBounce
+        - float CurrentHeight
+        - float MaxHeight
+        - float Friction
+        - int BallX
+        - int BallY
+        - int BallXSpeed
+        - int BallYSpeed
+        - void BallHit()
+        - void SetBallSpeed()
+        + double BallSpeedMeters
+        + double Diameter
+        + double ShawdowDiameter
+        + QSet<int> Keys
+        + void DrawBall(QPainter *painter)
+        + void SetDiameter(double Diameter)
+        + void HandleInsertKey(int Key)
+        + void HandleRemoveKey(int Key)
+        + std::pair<int,int> GetBallCords()
+        + void BringBallToPlayer()
     }
 
-    class Squash {
-      +paintEvent(QPaintEvent*)
-      +keyPressEvent(QKeyEvent*)
-      +keyReleaseEvent(QKeyEvent*)
+    class Arena {
+        - int ServeBoxDimensions
+        - std::pair<int,int> ServeBoxXPos
+        - std::pair<int,int> ServeBoxYPos
+        + void CreateArena(QPainter *painter, int Width, int Height)
+        + bool PlayerInServeBox()
     }
 
-    Squash --> Arena
-    Squash --> Player
-    Squash --> Ball
-    Squash --|> QWidget
+    Squash --> Arena : contains
+    Squash --> Player : contains
+    Squash --> Ball : contains
+    Ball --> Player : references
+
