@@ -1,0 +1,3 @@
+/home/stellar/Documents/CPP.OOPS/QT5 Testing/build/CMakeFiles/QtTestApp.dir
+/home/stellar/Documents/CPP.OOPS/QT5 Testing/build/CMakeFiles/edit_cache.dir
+/home/stellar/Documents/CPP.OOPS/QT5 Testing/build/CMakeFiles/rebuild_cache.dir
